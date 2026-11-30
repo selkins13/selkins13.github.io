@@ -272,7 +272,7 @@
             <p class="eyebrow">Case study 02 · Planning product</p>
             <h2>Resource capacity & utilization</h2>
           </div>
-          <div class="case-summary-wrap"><p class="case-summary">A planning workspace that gives a fictional studio a shared picture of assignments, available capacity, and emerging overload—without reducing people to percentages.</p><a class="case-open-link" href="?demo=capacity#capacity-demo">Open focused demo <span aria-hidden="true">→</span></a></div>
+          <div class="case-summary-wrap"><p class="case-summary">A fictional planning workspace that combines six-week staffing estimates, completed-week learning, open demand, and person-level context—without reducing people to percentages.</p><a class="case-open-link" href="?demo=capacity#capacity-demo">Open focused demo <span aria-hidden="true">→</span></a></div>
         </header>
 
         <div class="demo-frame">
@@ -280,44 +280,62 @@
             <div class="demo-brand"><span class="demo-logo demo-logo--teal">V</span><span><strong>Verdant Studio</strong><small>Capacity planner</small></span></div>
             <div class="demo-controls">
               <label>
-                <span>Discipline</span>
-                <select id="capacity-discipline">
-                  <option value="all">All disciplines</option>
+                <span>Delivery role</span>
+                <select id="capacity-role">
+                  <option value="all">All delivery roles</option>
                 </select>
               </label>
               <label>
-                <span>View</span>
-                <select id="capacity-view">
-                  <option value="utilization">Utilization</option>
-                  <option value="capacity">Available capacity</option>
+                <span>Region</span>
+                <select id="capacity-region">
+                  <option value="all">All regions</option>
                 </select>
               </label>
             </div>
           </div>
           <div class="demo-content">
             <div class="demo-title-row">
-              <div><p class="demo-kicker">Planning horizon</p><h3>Team outlook</h3></div>
+              <div><p class="demo-kicker">Decision-support workspace</p><h3>Staffing outlook & learning</h3></div>
+              <div class="capacity-tabs" role="tablist" aria-label="Capacity planning view">
+                <button class="capacity-tab active" id="capacity-tab-projection" type="button" role="tab" aria-selected="true" aria-controls="capacity-view-panel" data-capacity-mode="projection">Forward plan</button>
+                <button class="capacity-tab" id="capacity-tab-actuals" type="button" role="tab" aria-selected="false" aria-controls="capacity-view-panel" tabindex="-1" data-capacity-mode="actuals">Recent actuals</button>
+              </div>
             </div>
-            <div class="capacity-summary" id="capacity-summary"></div>
-            <div class="capacity-layout">
-              <section class="resource-list" id="resource-list" aria-label="Team member capacity"></section>
-              <aside class="resource-detail demo-panel" id="resource-detail" aria-live="polite"></aside>
+            <div id="capacity-view-panel" role="tabpanel" aria-labelledby="capacity-tab-projection" tabindex="0">
+              <p class="capacity-method-note" id="capacity-method-note"></p>
+              <div class="capacity-summary" id="capacity-summary"></div>
+              <section class="capacity-trend-panel demo-panel" id="capacity-trend-panel" aria-labelledby="capacity-trend-title" hidden>
+                <div>
+                  <p class="demo-kicker">Retrospective signal</p>
+                  <h4 id="capacity-trend-title">Monthly actual utilization</h4>
+                  <p>Aggregated across the selected fictional population. Use the trend to ask better planning questions—not to score individual performance.</p>
+                </div>
+                <div class="capacity-trend-chart" id="capacity-trend-chart" role="img" aria-label="Monthly actual utilization for the selected population"></div>
+              </section>
+              <div class="capacity-layout">
+                <section class="resource-list" id="resource-list" aria-label="Six-week projected staffing by person"></section>
+                <aside class="resource-detail demo-panel" id="resource-detail" aria-live="polite"></aside>
+              </div>
+              <div class="capacity-legend" role="group" aria-label="Capacity status legend"><span><i class="status-block status-block--available"></i>Available</span><span><i class="status-block status-block--balanced"></i>Balanced</span><span><i class="status-block status-block--high"></i>High</span><span><i class="status-block status-block--over"></i>Over capacity</span></div>
+              <section class="request-section" aria-labelledby="request-title">
+                <div class="request-heading"><div><p class="demo-kicker">Open demand</p><h4 id="request-title">Resource requests</h4></div><p>Fictional opportunities waiting for a staffing decision. Held-resource context is visible without implying a commitment.</p></div>
+                <div class="request-grid" id="resource-requests"></div>
+              </section>
             </div>
-            <div class="capacity-legend" role="group" aria-label="Capacity status legend"><span><i class="status-block status-block--available"></i>Available</span><span><i class="status-block status-block--balanced"></i>Balanced</span><span><i class="status-block status-block--high"></i>High</span><span><i class="status-block status-block--over"></i>Over capacity</span></div>
           </div>
         </div>
 
         <div class="case-narrative">
           <div class="case-lead">
             <p class="eyebrow">The opportunity</p>
-            <h3>Make tradeoffs visible before they become fire drills.</h3>
-            <p>Resource planning can become a spreadsheet negotiation. This concept gives planners a fast portfolio view while keeping the individual context—skills, assignments, constraints, and upcoming availability—one click away.</p>
+            <h3>Pair forward planning with retrospective learning.</h3>
+            <p>Staffing decisions need both a view ahead and evidence from completed work. This concept combines derived six-week estimates, actual-versus-plan signals, open demand, and person-level context so planners can test assumptions without treating utilization as a performance score.</p>
           </div>
           <div class="case-details">
-            <div><span>Product thinking</span><p>Paired aggregate signals with person-level detail so leaders can spot patterns without losing the human context behind the plan.</p></div>
-            <div><span>Technical architecture</span><p>Derived weekly states, summary cards, project allocations, and detail views from a normalized set of fictional people and assignments.</p></div>
-            <div><span>Responsible workflow</span><p>Status colors are reinforced with labels and values. The model frames utilization as a planning signal—not a performance score.</p></div>
-            <div><span>Business impact</span><p>The workflow supports earlier staffing conversations, clearer ownership, and more sustainable delivery without making unsupported outcome claims.</p></div>
+            <div><span>Product thinking</span><p>Separates forward estimates from completed-week actuals, then connects both to open requests and resource drilldowns so planning and learning remain distinct but related.</p></div>
+            <div><span>Typed data boundaries</span><p>The interaction model is shaped around sanitized people, assignment, weekly snapshot, trend, and request records. All content and figures are fictional and intentionally independent of private source schemas.</p></div>
+            <div><span>Responsible decision support</span><p>Projected hours are labeled as derived estimates, status colors retain text labels, and utilization is framed as a conversation signal—not an individual performance score.</p></div>
+            <div><span>Operational learning</span><p>Plan-versus-actual comparisons help teams inspect assumptions, sequencing, and demand patterns without claiming unsupported business impact.</p></div>
           </div>
         </div>
       </div>
