@@ -22,13 +22,72 @@ const trendData = [
   { month: "Nov", started: 13, completed: 11 }
 ];
 
+const projectionWeeks = ["Dec 7", "Dec 14", "Dec 21", "Dec 28", "Jan 4", "Jan 11"];
+const actualWeeks = ["Oct 26", "Nov 2", "Nov 9", "Nov 16", "Nov 23", "Nov 30"];
+const actualMonths = ["Aug", "Sep", "Oct", "Nov"];
+
 const people = [
-  { name: "Avery Brooks", initials: "AB", discipline: "Program", color: "#4555a9", weeks: [72, 84, 92, 76], assignments: [["Orchid Launch", "40%"], ["Beacon Research", "32%"]], note: "Available for a small advisory role in the final week." },
-  { name: "Noah Kim", initials: "NK", discipline: "Engineering", color: "#17636b", weeks: [96, 104, 88, 82], assignments: [["Atlas Portal", "64%"], ["Workflow automation", "32%"]], note: "Week two exceeds planned capacity; consider shifting automation work." },
-  { name: "Sofia Martin", initials: "SM", discipline: "Design", color: "#7b405e", weeks: [62, 70, 78, 70], assignments: [["Orchid Launch", "38%"], ["Nova Journey", "24%"]], note: "Has room for discovery or critique sessions." },
-  { name: "Eli Turner", initials: "ET", discipline: "Engineering", color: "#6b501e", weeks: [82, 90, 108, 94], assignments: [["Beacon Research", "46%"], ["Atlas Portal", "36%"]], note: "Week three needs a staffing conversation before commitments change." },
-  { name: "Zara Okafor", initials: "ZO", discipline: "Program", color: "#514393", weeks: [54, 68, 72, 80], assignments: [["Nova Journey", "34%"], ["Team enablement", "20%"]], note: "Good fit for near-term coordination support." },
-  { name: "Mateo Silva", initials: "MS", discipline: "Data", color: "#286246", weeks: [88, 92, 86, 74], assignments: [["Beacon Research", "52%"], ["Insights model", "36%"]], note: "Capacity opens as research synthesis completes." }
+  {
+    name: "Avery Brooks", initials: "AB", role: "Delivery Lead", region: "Americas", group: "Platform Programs", color: "#4555a9",
+    projectedHours: [30, 34, 36, 32, 28, 24],
+    actuals: [[32, 30], [34, 35], [36, 34], [34, 32], [32, 31], [30, 28]],
+    monthlyActual: [74, 81, 84, 78],
+    assignments: [["Orchid Launch", "Delivery coordination", "14–18h/week"], ["Beacon Research", "Decision facilitation", "10–12h/week"]],
+    projectionNote: "Estimated room opens after the year-end launch checkpoint.",
+    actualNote: "Recent delivery stayed close to plan, with a small downward variance as discovery work completed."
+  },
+  {
+    name: "Noah Kim", initials: "NK", role: "Technical Advisor", region: "Europe", group: "Platform Programs", color: "#17636b",
+    projectedHours: [38, 42, 40, 34, 32, 30],
+    actuals: [[36, 39], [38, 41], [40, 42], [38, 37], [36, 35], [34, 33]],
+    monthlyActual: [88, 96, 101, 87],
+    assignments: [["Atlas Portal", "Architecture guidance", "20–24h/week"], ["Workflow automation", "Technical review", "10–14h/week"]],
+    projectionNote: "The second week exceeds assumed capacity; sequence the architecture reviews before confirming new work.",
+    actualNote: "Two completed weeks ran above plan, followed by a return to a sustainable range."
+  },
+  {
+    name: "Sofia Martin", initials: "SM", role: "Experience Strategist", region: "Americas", group: "Experience Enablement", color: "#7b405e",
+    projectedHours: [24, 28, 30, 26, 30, 32],
+    actuals: [[28, 26], [30, 29], [30, 31], [28, 27], [28, 26], [30, 29]],
+    monthlyActual: [69, 73, 71, 70],
+    assignments: [["Orchid Launch", "Journey design", "12–16h/week"], ["Nova Journey", "Research synthesis", "10–12h/week"]],
+    projectionNote: "Has space for a short discovery engagement throughout the horizon.",
+    actualNote: "Actual time remained stable and slightly below plan across the recent period."
+  },
+  {
+    name: "Eli Turner", initials: "ET", role: "Technical Advisor", region: "Asia Pacific", group: "Developer Systems", color: "#6b501e",
+    projectedHours: [34, 38, 44, 42, 36, 34],
+    actuals: [[34, 35], [36, 38], [38, 41], [40, 43], [38, 40], [36, 35]],
+    monthlyActual: [82, 91, 103, 96],
+    assignments: [["Beacon Research", "Systems analysis", "16–20h/week"], ["Atlas Portal", "Implementation review", "14–18h/week"]],
+    projectionNote: "Weeks three and four need a staffing decision before the work is committed.",
+    actualNote: "Actual demand exceeded plan for four consecutive weeks, signaling a sequencing issue rather than an individual performance concern."
+  },
+  {
+    name: "Zara Okafor", initials: "ZO", role: "Program Partner", region: "Europe", group: "Experience Enablement", color: "#514393",
+    projectedHours: [22, 26, 28, 30, 32, 34],
+    actuals: [[24, 22], [26, 25], [28, 27], [28, 29], [30, 28], [30, 31]],
+    monthlyActual: [62, 66, 70, 73],
+    assignments: [["Nova Journey", "Program operations", "12–16h/week"], ["Team enablement", "Workshop planning", "8–12h/week"]],
+    projectionNote: "A good fit for a staged coordination request beginning in early January.",
+    actualNote: "Plan and actuals remained closely aligned while enablement work ramped gradually."
+  },
+  {
+    name: "Mateo Silva", initials: "MS", role: "Data Strategist", region: "Americas", group: "Developer Systems", color: "#286246",
+    projectedHours: [35, 37, 34, 30, 28, 26],
+    actuals: [[34, 36], [36, 37], [38, 36], [36, 35], [34, 33], [32, 31]],
+    monthlyActual: [86, 91, 89, 84],
+    assignments: [["Beacon Research", "Measurement design", "18–22h/week"], ["Insights model", "Data validation", "10–14h/week"]],
+    projectionNote: "Capacity opens as the measurement model moves from design into maintenance.",
+    actualNote: "Recent actuals trended down with the planned transition from build work to validation."
+  }
+];
+
+const resourceRequests = [
+  { title: "Northstar discovery lead", opportunity: "Fictional developer platform assessment", role: "Delivery Lead", region: "Americas", priority: "High", hours: 18, start: "Jan 4", held: "Avery Brooks held through Dec 18" },
+  { title: "Technical workflow advisor", opportunity: "Synthetic automation readiness program", role: "Technical Advisor", region: "Europe", priority: "High", hours: 24, start: "Dec 14", held: "No resource held" },
+  { title: "Enablement program partner", opportunity: "Fictional learning journey rollout", role: "Program Partner", region: "Europe", priority: "Medium", hours: 16, start: "Jan 11", held: "Zara Okafor tentatively held" },
+  { title: "Measurement strategy support", opportunity: "Synthetic product insights initiative", role: "Data Strategist", region: "Americas", priority: "Medium", hours: 12, start: "Jan 4", held: "No resource held" }
 ];
 
 const journey = [
@@ -70,8 +129,8 @@ const demoConfigs = {
   capacity: {
     id: "capacity-demo",
     title: "Resource capacity & utilization",
-    lede: "Explore a planning view that balances portfolio-level staffing signals with the context behind each person’s assignments and availability.",
-    tasks: ["Switch between utilization and available capacity.", "Filter by discipline.", "Select a team member to inspect assignments and planning notes."]
+    lede: "Explore forward staffing estimates alongside completed-week actuals, open resource requests, and the context behind each person’s assignments.",
+    tasks: ["Switch between the forward plan and recent actuals.", "Filter by delivery role or region.", "Select a person and compare assignments, plan, and actual signals."]
   },
   playbook: {
     id: "playbook-demo",
@@ -162,27 +221,80 @@ function initEngagementDashboard() {
   renderEngagementDashboard();
 }
 
-const utilizationState = (value) => value > 100 ? "over" : value >= 90 ? "high" : value >= 70 ? "balanced" : "available";
+const utilizationState = (hours) => hours > 40 ? "over" : hours >= 36 ? "high" : hours >= 28 ? "balanced" : "available";
 let selectedPerson = people[0].name;
+let capacityMode = new URLSearchParams(window.location.search).get("capacityView") === "actuals" ? "actuals" : "projection";
+
+function filteredPeople() {
+  const role = $("#capacity-role").value;
+  const region = $("#capacity-region").value;
+  return people.filter((person) => (role === "all" || person.role === role) && (region === "all" || person.region === region));
+}
+
+function renderCapacitySummary(filtered) {
+  if (capacityMode === "projection") {
+    const values = filtered.flatMap((person) => person.projectedHours);
+    const average = values.length ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length) : 0;
+    const openWeeks = values.filter((value) => value < 28).length;
+    const constrained = values.filter((value) => value > 40).length;
+    $("#capacity-summary").innerHTML = [
+      ["Average projected", `${average}h`, "#2d8d85"],
+      ["Open-capacity weeks", openWeeks, "#7ca9a5"],
+      ["Constrained weeks", constrained, constrained ? "#c85a66" : "#7ca9a5"]
+    ].map(([label, value, color]) => `<div class="summary-card"><div><span>${label}</span><strong>${value}</strong></div><i style="background:${color}"></i></div>`).join("");
+    return;
+  }
+
+  const actuals = filtered.flatMap((person) => person.actuals);
+  const planned = actuals.reduce((sum, [plan]) => sum + plan, 0);
+  const actual = actuals.reduce((sum, [, completed]) => sum + completed, 0);
+  const count = actuals.length || 1;
+  const variance = Math.round(((actual - planned) / count) * 10) / 10;
+  $("#capacity-summary").innerHTML = [
+    ["Average planned", `${Math.round(planned / count)}h`, "#7ca9a5"],
+    ["Average actual", `${Math.round(actual / count)}h`, "#2d8d85"],
+    ["Average variance", `${variance > 0 ? "+" : ""}${variance}h`, Math.abs(variance) > 2 ? "#c85a66" : "#7ca9a5"]
+  ].map(([label, value, color]) => `<div class="summary-card"><div><span>${label}</span><strong>${value}</strong></div><i style="background:${color}"></i></div>`).join("");
+}
+
+function renderCapacityTrend(filtered) {
+  const panel = $("#capacity-trend-panel");
+  panel.hidden = capacityMode !== "actuals";
+  if (panel.hidden) return;
+  const values = actualMonths.map((month, index) => {
+    const monthly = filtered.map((person) => person.monthlyActual[index]);
+    return [month, monthly.length ? Math.round(monthly.reduce((sum, value) => sum + value, 0) / monthly.length) : 0];
+  });
+  const maximum = Math.max(100, ...values.map(([, value]) => value));
+  const chart = $("#capacity-trend-chart");
+  chart.setAttribute("aria-label", `Monthly actual utilization for the selected population: ${values.map(([month, value]) => `${month}, ${value}%`).join("; ")}`);
+  chart.innerHTML = values.map(([month, value]) => `<div class="capacity-trend-month"><div class="capacity-trend-track"><i class="week-block--${utilizationState((value / 100) * 40)}" style="height:${Math.max(8, (value / maximum) * 100)}%"></i></div><strong>${value}%</strong><span>${month}</span></div>`).join("");
+}
+
+function renderResourceRequests() {
+  const role = $("#capacity-role").value;
+  const region = $("#capacity-region").value;
+  const requests = resourceRequests.filter((request) => (role === "all" || request.role === role) && (region === "all" || request.region === region));
+  $("#resource-requests").innerHTML = requests.length ? requests.map((request) => `<article class="request-card"><div class="request-card-top"><span class="priority-pill priority-pill--${request.priority.toLowerCase()}">${request.priority} priority</span><span>${request.start}</span></div><h5>${escapeHtml(request.title)}</h5><p>${escapeHtml(request.opportunity)}</p><dl><div><dt>Role</dt><dd>${escapeHtml(request.role)}</dd></div><div><dt>Requested</dt><dd>${request.hours}h/week</dd></div><div><dt>Region</dt><dd>${escapeHtml(request.region)}</dd></div></dl><small>${escapeHtml(request.held)}</small></article>`).join("") : `<div class="empty-state">No open requests match these filters.</div>`;
+}
 
 function renderCapacityPlanner() {
-  const discipline = $("#capacity-discipline").value;
-  const view = $("#capacity-view").value;
-  const filtered = people.filter((person) => discipline === "all" || person.discipline === discipline);
+  const filtered = filteredPeople();
   if (!filtered.some((person) => person.name === selectedPerson)) selectedPerson = filtered[0]?.name;
-  const allValues = filtered.flatMap((person) => person.weeks);
-  const average = allValues.length ? Math.round(allValues.reduce((sum, value) => sum + value, 0) / allValues.length) : 0;
-  const available = allValues.filter((value) => value < 70).length;
-  const overloaded = allValues.filter((value) => value > 100).length;
-  $("#capacity-summary").innerHTML = [
-    ["Average utilization", `${average}%`, "#2d8d85"],
-    ["Available weeks", available, "#7ca9a5"],
-    ["Over-capacity weeks", overloaded, overloaded ? "#c85a66" : "#7ca9a5"]
-  ].map(([label, value, color]) => `<div class="summary-card"><div><span>${label}</span><strong>${value}</strong></div><i style="background:${color}"></i></div>`).join("");
-
-  const weekLabels = ["November 23", "November 30", "December 7", "December 14"];
-  const shortWeekLabels = ["Nov 23", "Nov 30", "Dec 7", "Dec 14"];
-  $("#resource-list").innerHTML = filtered.length ? filtered.map((person) => `<button class="resource-row ${person.name === selectedPerson ? "active" : ""}" type="button" data-person="${escapeHtml(person.name)}" aria-pressed="${person.name === selectedPerson}"><span class="person"><span class="avatar" style="background:${person.color}">${person.initials}</span><span><strong>${escapeHtml(person.name)}</strong><span>${person.discipline}</span></span></span><span class="week-blocks">${person.weeks.map((value, index) => { const display = view === "capacity" ? Math.max(0, 100 - value) : value; const measure = view === "capacity" ? "available capacity" : "utilization"; return `<span class="week-block week-block--${utilizationState(value)}" title="${weekLabels[index]}: ${measure} ${display}%" aria-label="${weekLabels[index]}: ${display}% ${measure}"><span class="week-date" aria-hidden="true">${shortWeekLabels[index]}</span><span>${display}%</span></span>`; }).join("")}</span></button>`).join("") : `<div class="empty-state">No team members match this discipline.</div>`;
+  const labels = capacityMode === "projection" ? projectionWeeks : actualWeeks;
+  renderCapacitySummary(filtered);
+  renderCapacityTrend(filtered);
+  renderResourceRequests();
+  $("#capacity-method-note").innerHTML = capacityMode === "projection"
+    ? `<strong>Forward estimate:</strong> weekly hours are derived from fictional assignment allocations and a 40-hour planning assumption. They are directional—not exact source-system forecasts.`
+    : `<strong>Completed-week learning:</strong> planned and actual hours are synthetic snapshots used to inspect variance and improve future staffing decisions.`;
+  $("#resource-list").setAttribute("aria-label", capacityMode === "projection" ? "Six-week projected staffing by person" : "Six completed weeks of actual versus planned hours by person");
+  $("#resource-list").innerHTML = filtered.length ? filtered.map((person) => {
+    const blocks = capacityMode === "projection"
+      ? person.projectedHours.map((hours, index) => `<span class="week-block week-block--${utilizationState(hours)}" aria-label="${labels[index]}: ${hours} projected hours, ${Math.round((hours / 40) * 100)}% utilization"><span class="week-date" aria-hidden="true">${labels[index]}</span><span class="week-value">${hours}h</span><span class="week-subvalue">${Math.round((hours / 40) * 100)}%</span></span>`).join("")
+      : person.actuals.map(([planned, actual], index) => `<span class="week-block week-block--${utilizationState(actual)}" aria-label="${labels[index]}: ${actual} actual hours versus ${planned} planned hours"><span class="week-date" aria-hidden="true">${labels[index]}</span><span class="week-value">${actual}h</span><span class="week-subvalue">plan ${planned}h</span></span>`).join("");
+    return `<button class="resource-row ${person.name === selectedPerson ? "active" : ""}" type="button" data-person="${escapeHtml(person.name)}" aria-pressed="${person.name === selectedPerson}"><span class="person"><span class="avatar" style="background:${person.color}">${person.initials}</span><span><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(person.role)} · ${escapeHtml(person.region)}</span></span></span><span class="week-blocks">${blocks}</span></button>`;
+  }).join("") : `<div class="empty-state">No people match this role and region.</div>`;
   $$(".resource-row").forEach((button) => button.addEventListener("click", () => {
     selectedPerson = button.dataset.person;
     $$(".resource-row").forEach((row) => {
@@ -201,15 +313,58 @@ function renderPersonDetail(person) {
     root.innerHTML = `<div class="empty-state">Choose a team member to see details.</div>`;
     return;
   }
-  const average = Math.round(person.weeks.reduce((sum, value) => sum + value, 0) / person.weeks.length);
-  root.innerHTML = `<span class="avatar detail-avatar" style="background:${person.color}">${person.initials}</span><h4>${escapeHtml(person.name)}</h4><p>${person.discipline} · Four-week plan</p><div class="detail-stat"><span>Average utilization</span><strong>${average}%</strong></div><p class="demo-kicker">Current assignments</p><ul class="assignment-list">${person.assignments.map(([name, allocation]) => `<li><strong>${escapeHtml(name)}</strong><span>${allocation} planned allocation</span></li>`).join("")}</ul><div class="detail-note">${escapeHtml(person.note)}</div>`;
+  if (capacityMode === "projection") {
+    const average = Math.round(person.projectedHours.reduce((sum, value) => sum + value, 0) / person.projectedHours.length);
+    root.innerHTML = `<span class="avatar detail-avatar" style="background:${person.color}">${person.initials}</span><h4>${escapeHtml(person.name)}</h4><p>${escapeHtml(person.role)} · ${escapeHtml(person.group)}</p><div class="detail-stat"><span>Average projected hours</span><strong>${average}h</strong></div><p class="demo-kicker">Projected assignments</p><ul class="assignment-list">${person.assignments.map(([name, contribution, hours]) => `<li><strong>${escapeHtml(name)}</strong><span>${escapeHtml(contribution)} · ${hours}</span></li>`).join("")}</ul><div class="detail-note">${escapeHtml(person.projectionNote)}</div>`;
+    return;
+  }
+  const planned = person.actuals.reduce((sum, [value]) => sum + value, 0);
+  const actual = person.actuals.reduce((sum, [, value]) => sum + value, 0);
+  const variance = actual - planned;
+  root.innerHTML = `<span class="avatar detail-avatar" style="background:${person.color}">${person.initials}</span><h4>${escapeHtml(person.name)}</h4><p>${escapeHtml(person.role)} · six completed weeks</p><div class="detail-stat"><span>Total actual vs plan</span><strong>${actual}h / ${planned}h</strong></div><p class="demo-kicker">Weekly comparison</p><ul class="actual-comparison-list">${person.actuals.map(([plan, completed], index) => `<li><span>${actualWeeks[index]}</span><strong class="${completed > plan ? "variance-over" : ""}">${completed - plan > 0 ? "+" : ""}${completed - plan}h</strong><small>${completed} actual / ${plan} planned</small></li>`).join("")}</ul><div class="detail-note">${variance > 0 ? `Net variance +${variance}h. ` : `Net variance ${variance}h. `}${escapeHtml(person.actualNote)}</div>`;
+}
+
+function activateCapacityMode(mode, updateHistory = true) {
+  capacityMode = mode;
+  $$(".capacity-tab").forEach((tab) => {
+    const active = tab.dataset.capacityMode === capacityMode;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", String(active));
+    tab.setAttribute("tabindex", active ? "0" : "-1");
+    if (active) $("#capacity-view-panel").setAttribute("aria-labelledby", tab.id);
+  });
+  if (updateHistory) {
+    const url = new URL(window.location.href);
+    if (capacityMode === "actuals") url.searchParams.set("capacityView", "actuals");
+    else url.searchParams.delete("capacityView");
+    window.history.pushState({ capacityMode }, "", url);
+  }
+  renderCapacityPlanner();
 }
 
 function initCapacityPlanner() {
-  const disciplineSelect = $("#capacity-discipline");
-  [...new Set(people.map((person) => person.discipline))].sort().forEach((discipline) => disciplineSelect.insertAdjacentHTML("beforeend", `<option value="${discipline}">${discipline}</option>`));
-  ["#capacity-discipline", "#capacity-view"].forEach((selector) => $(selector).addEventListener("change", renderCapacityPlanner));
-  renderCapacityPlanner();
+  const roleSelect = $("#capacity-role");
+  const regionSelect = $("#capacity-region");
+  [...new Set(people.map((person) => person.role))].sort().forEach((role) => roleSelect.insertAdjacentHTML("beforeend", `<option value="${role}">${role}</option>`));
+  [...new Set(people.map((person) => person.region))].sort().forEach((region) => regionSelect.insertAdjacentHTML("beforeend", `<option value="${region}">${region}</option>`));
+  ["#capacity-role", "#capacity-region"].forEach((selector) => $(selector).addEventListener("change", renderCapacityPlanner));
+  $$(".capacity-tab").forEach((button) => button.addEventListener("click", () => activateCapacityMode(button.dataset.capacityMode)));
+  $(".capacity-tabs").addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = $$(".capacity-tab");
+    const current = tabs.indexOf(document.activeElement);
+    const next = event.key === "Home" ? 0
+      : event.key === "End" ? tabs.length - 1
+        : (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[next].focus();
+    tabs[next].click();
+  });
+  window.addEventListener("popstate", () => {
+    const mode = new URLSearchParams(window.location.search).get("capacityView") === "actuals" ? "actuals" : "projection";
+    activateCapacityMode(mode, false);
+  });
+  activateCapacityMode(capacityMode, false);
 }
 
 let activePlaybookView = "journey";

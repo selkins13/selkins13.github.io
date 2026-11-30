@@ -287,8 +287,9 @@ async function main() {
               focusPreserved: document.activeElement === target,
               selected: target.getAttribute("aria-pressed") === "true",
               detailMatches: document.querySelector("#resource-detail h4")?.textContent === target.dataset.person,
-              visibleDates: dates.length === 4 && dates.every((date) => getComputedStyle(date).display !== "none"),
+              visibleDates: dates.length === 6 && dates.every((date) => getComputedStyle(date).display !== "none"),
               blocksFit,
+              projectionMethod: document.querySelector("#capacity-method-note")?.textContent.includes("derived"),
             };
           })()`,
           returnByValue: true,
@@ -299,6 +300,40 @@ async function main() {
         if (!behavior.selected || !behavior.detailMatches) failures.push(`${profile.name}: resource selection state did not update`);
         if (!behavior.visibleDates) failures.push(`${profile.name}: capacity blocks do not show week dates`);
         if (!behavior.blocksFit) failures.push(`${profile.name}: capacity blocks overflow their resource row`);
+        if (!behavior.projectionMethod) failures.push(`${profile.name}: projection method is not explained`);
+
+        const actualsBehavior = await client.send("Runtime.evaluate", {
+          expression: `(() => {
+            const projectionTab = document.querySelector('[data-capacity-mode="projection"]');
+            projectionTab.focus();
+            projectionTab.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+            const actualsTab = document.querySelector('[data-capacity-mode="actuals"]');
+            const firstRow = document.querySelector(".resource-row");
+            const blocks = [...firstRow.querySelectorAll(".week-block")];
+            const role = document.querySelector("#capacity-role");
+            role.value = "Technical Advisor";
+            role.dispatchEvent(new Event("change", { bubbles: true }));
+            const technicalRows = document.querySelectorAll(".resource-row").length;
+            const region = document.querySelector("#capacity-region");
+            region.value = "Europe";
+            region.dispatchEvent(new Event("change", { bubbles: true }));
+            return {
+              actualsSelected: actualsTab.getAttribute("aria-selected") === "true",
+              actualsFocused: document.activeElement === actualsTab,
+              actualBlocks: blocks.length === 6 && blocks.every((block) => block.textContent.includes("plan")),
+              trendVisible: !document.querySelector("#capacity-trend-panel").hidden && document.querySelector("#capacity-trend-chart").getAttribute("aria-label").includes("Monthly actual utilization"),
+              actualMethod: document.querySelector("#capacity-method-note").textContent.includes("Completed-week learning"),
+              technicalRows,
+              regionalRows: document.querySelectorAll(".resource-row").length,
+              filteredRequests: document.querySelectorAll(".request-card").length,
+            };
+          })()`,
+          returnByValue: true,
+        });
+        const actuals = actualsBehavior.result.value;
+        if (!actuals.actualsSelected || !actuals.actualsFocused) failures.push(`${profile.name}: keyboard navigation did not activate the actuals view`);
+        if (!actuals.actualBlocks || !actuals.trendVisible || !actuals.actualMethod) failures.push(`${profile.name}: actuals view did not render comparison and trend signals`);
+        if (actuals.technicalRows !== 2 || actuals.regionalRows !== 1 || actuals.filteredRequests !== 1) failures.push(`${profile.name}: capacity role/region filters did not update people and requests`);
       }
 
       client.close();

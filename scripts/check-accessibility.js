@@ -65,13 +65,21 @@ expect(!/outline\s*:\s*(?:0|none)/i.test(css), "Focus outlines must not be globa
 expect(/\.person\s+\.avatar\s*\{\s*color:\s*var\(--white\)/s.test(css), "Avatar initials must retain sufficient foreground contrast.");
 expect(matches(css, /linear-gradient\(115deg,\s*#7d450d,\s*#91520f\)/gi).length === 2, "Welcome banner gradients must preserve paragraph contrast in both themes.");
 expect(/\.week-date\s*\{\s*display:\s*block/s.test(css), "Capacity values must include visible week dates.");
+expect(/\.week-subvalue\s*\{[^}]*font-weight:\s*700;[^}]*\}/s.test(css) && !/\.week-subvalue\s*\{[^}]*opacity:/s.test(css), "Small capacity labels must retain full foreground contrast.");
+expect(/\.actual-comparison-list\s+\.variance-over\s*\{\s*color:\s*var\(--danger\);\s*\}/.test(css), "Positive actual variances must use the theme-aware danger color.");
 expect(!html.includes("week-key"), "Capacity dates must remain aligned within each resource row.");
+expect(matches(html, /class="capacity-tab(?:\s+[^"]*)?"/g).length === 2, "Capacity demo must expose separate forward-plan and recent-actuals views.");
+expect(/id="capacity-view-panel"\s+role="tabpanel"/.test(html), "Capacity views must use an associated tab panel.");
+expect(/weekly hours are derived from fictional assignment allocations/.test(js), "Projected hours must be labeled as derived estimates.");
+expect(/individual performance concern/.test(js) && /not to score individual performance/.test(html), "Utilization must be framed as a planning signal rather than a performance score.");
+expect(/const resourceRequests = \[/.test(js) && /Held-resource context/.test(html), "Capacity demo must include fictional open resource requests and held-resource context.");
+expect(/const projectionWeeks = \[[^\]]+\]/.test(js) && /const actualWeeks = \[[^\]]+\]/.test(js), "Capacity demo must define separate projection and actual week ranges.");
 
 expect(/trend-chart"\)\.setAttribute\("aria-label"/.test(js), "Trend chart data must update its accessible description.");
 expect(/All regions and owners monthly engagement momentum/.test(js) && /All-portfolio · six-month view/.test(html), "The unfiltered historical trend must be clearly labeled as all-portfolio data.");
 expect(/pipeline-chart"\)\.setAttribute\("aria-label"/.test(js), "Lifecycle chart data must update its accessible description.");
 expect(/aria-pressed="\$\{person\.name === selectedPerson\}"/.test(js), "Selected resources must expose their pressed state.");
-expect(/aria-label="\$\{weekLabels\[index\]\}/.test(js), "Weekly utilization values must include their date and measure.");
+expect(/aria-label="\$\{labels\[index\]\}/.test(js), "Weekly capacity values must include their date and measure.");
 expect(/function initFocusedDemo\(\)/.test(js) && /demo-explore-title/.test(js), "Focused demos must have a direct-link exploration mode with a page heading.");
 expect(/<main\s+id="resume-main"/i.test(resumeHtml), "Resume page must include a main landmark.");
 expect(matches(resumeHtml, /<h1\b/gi).length === 1, "Resume page must contain exactly one h1.");
