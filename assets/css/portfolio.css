@@ -271,7 +271,7 @@ td { padding: 10px; border-top: 1px solid var(--line); }
 .week-block { min-height: 56px; padding: 5px 3px; display: grid; grid-template-rows: auto auto auto; place-content: center; color: #445064; background: #eef4f3; border-radius: 7px; font-size: .6rem; font-weight: 800; text-align: center; }
 .week-date { display: block; font-size: .48rem; font-weight: 700; }
 .week-value { display: block; }
-.week-subvalue { display: block; font-size: .46rem; font-weight: 700; opacity: .8; }
+.week-subvalue { display: block; font-size: .46rem; font-weight: 700; }
 .week-block--balanced { color: #156761; background: #d7f0ec; }
 .week-block--high { color: #875317; background: #ffedc9; }
 .week-block--over { color: #9c3d48; background: #ffe2e6; }
@@ -292,7 +292,7 @@ td { padding: 10px; border-top: 1px solid var(--line); }
 .actual-comparison-list li { padding: 7px 0; display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; border-bottom: 1px solid var(--line); font-size: .58rem; }
 .actual-comparison-list li:last-child { border-bottom: 0; }
 .actual-comparison-list strong { color: var(--teal); }
-.actual-comparison-list .variance-over { color: #a23e4a; }
+.actual-comparison-list .variance-over { color: var(--danger); }
 .actual-comparison-list small { grid-column: 1 / -1; color: var(--muted); font-size: .52rem; }
 .capacity-legend { margin-top: 14px; display: flex; justify-content: flex-end; gap: 14px; color: var(--muted); font-size: .6rem; }
 .status-block { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; background: #eef4f3; }

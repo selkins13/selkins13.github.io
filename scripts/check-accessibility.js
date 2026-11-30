@@ -65,6 +65,8 @@ expect(!/outline\s*:\s*(?:0|none)/i.test(css), "Focus outlines must not be globa
 expect(/\.person\s+\.avatar\s*\{\s*color:\s*var\(--white\)/s.test(css), "Avatar initials must retain sufficient foreground contrast.");
 expect(matches(css, /linear-gradient\(115deg,\s*#7d450d,\s*#91520f\)/gi).length === 2, "Welcome banner gradients must preserve paragraph contrast in both themes.");
 expect(/\.week-date\s*\{\s*display:\s*block/s.test(css), "Capacity values must include visible week dates.");
+expect(/\.week-subvalue\s*\{[^}]*font-weight:\s*700;[^}]*\}/s.test(css) && !/\.week-subvalue\s*\{[^}]*opacity:/s.test(css), "Small capacity labels must retain full foreground contrast.");
+expect(/\.actual-comparison-list\s+\.variance-over\s*\{\s*color:\s*var\(--danger\);\s*\}/.test(css), "Positive actual variances must use the theme-aware danger color.");
 expect(!html.includes("week-key"), "Capacity dates must remain aligned within each resource row.");
 expect(matches(html, /class="capacity-tab(?:\s+[^"]*)?"/g).length === 2, "Capacity demo must expose separate forward-plan and recent-actuals views.");
 expect(/id="capacity-view-panel"\s+role="tabpanel"/.test(html), "Capacity views must use an associated tab panel.");
